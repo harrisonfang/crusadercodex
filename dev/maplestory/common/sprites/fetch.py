@@ -23,9 +23,6 @@ def main():
     args = parser.parse_args()
     manifest_path = args.manifest.resolve()
     spec = json.loads(manifest_path.read_text())
-    frame_layout = spec.get("frame_layout", "directories")
-    if frame_layout not in ("directories", "flat"):
-        raise ValueError(f"Unknown frame_layout: {frame_layout!r}")
     out = (manifest_path.parent / spec["image_root"]).resolve()
     cache = manifest_path.parent / "build" / "wz-cache"
     cache.mkdir(parents=True, exist_ok=True)
@@ -43,7 +40,7 @@ def main():
         return parsed
 
     def frame(job):
-        name, source, index, frame_count = job
+        name, source, index = job
         path = source + "/" + str(index)
         node = fetch(path)
         if node["type"] != 12:
@@ -56,12 +53,10 @@ def main():
         origin = props.get("origin")
         if not isinstance(origin, dict) or not {"x", "y"} <= origin.keys():
             raise ValueError(f"{path}: explicit origin required")
-        filename = f"{name}/{index}.png"
-        if frame_layout == "flat":
-            filename = f"{name}-{index}.png" if frame_count > 1 else f"{name}.png"
+        target = out / name / f"{index}.png"
         delay = props.get("delay")
         return name, png, {
-            "index": index, "file": filename,
+            "index": index, "file": target.relative_to(out).as_posix(),
             "width": width, "height": height,
             "origin": {"x": origin["x"], "y": origin["y"]},
             "delay_ms": int(delay) if delay is not None else None,
@@ -77,7 +72,7 @@ def main():
         if not ids:
             raise ValueError(f"{path}: no numbered frames")
         animations[name] = {"wz_path": path, "frames": []}
-        jobs.extend((name, path, index, len(ids)) for index in ids)
+        jobs.extend((name, path, index) for index in ids)
     with ThreadPoolExecutor(max_workers=4) as pool:
         frames = list(pool.map(frame, jobs))
     # Finish the archive requests before updating the shared source files.
@@ -94,8 +89,6 @@ def main():
         "animations": animations,
         "notes": ["A null delay_ms means the WZ frame does not specify a delay. No game-client fallback timing has been assumed."],
     }
-    if "frame_layout" in spec:
-        manifest["frame_layout"] = frame_layout
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
     for name, animation in animations.items():
         frames = animation["frames"]

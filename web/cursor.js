@@ -9,8 +9,8 @@ async function initializeCursor() {
   const states = {
     default: [{ file: 'default.png', origin: { x: 0, y: 3 } }],
     pointer: [
-      { file: 'pointer-0.png', origin: { x: 3, y: 6 }, delay: 500 },
-      { file: 'pointer-1.png', origin: { x: 4, y: 4 }, delay: 500 },
+      { file: 'pointer/0.png', origin: { x: 3, y: 6 }, delay: 500 },
+      { file: 'pointer/1.png', origin: { x: 4, y: 4 }, delay: 500 },
     ],
     pressed: [{ file: 'pressed.png', origin: { x: 4, y: 1 } }],
   };

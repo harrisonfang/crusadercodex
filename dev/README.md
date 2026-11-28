@@ -30,7 +30,6 @@ For a new asset, create a source manifest. The bronze meso example below shows t
 ```json
 {
   "image_root": "../../../../assets/maplestory/items/meso",
-  "frame_layout": "flat",
   "source": {"region": "GMS", "version": "83"},
   "animations": {
     "bronze": {"wz_path": "Item/Special/0900.img/09000000/iconRaw"}
@@ -44,7 +43,7 @@ Run the MapleStory fetcher from the repository root with Python, `curl`, and net
 python3 dev/maplestory/common/sprites/fetch.py dev/maplestory/common/sprites/meso.json
 ```
 
-The fetcher resolves `image_root` relative to the manifest. By default, it keeps each animation in its own directory, as in Slime's `stand/0.png` and `die1/0.png`. Set `frame_layout` to `"flat"` for effects and items such as Magic Claw and meso: a single frame uses `<animation>.png`, and multiple frames use `<animation>-<index>.png`. Each frame’s `file` is relative to `image_root`. The records include original WZ origins, delays, dimensions, and PNG checksums. An absent game delay stays `null`. The fetcher caches archive responses in `dev/maplestory/common/sprites/build/wz-cache/`. Pass `--refresh` to retrieve fresh responses. Record the game version and archive URL in the asset’s README. [Populated meso manifest](maplestory/common/sprites/meso.json)
+The fetcher resolves `image_root` relative to the manifest. It writes each numbered PNG under that root and fills in frame records in the same manifest. Each frame’s `file` is relative to `image_root`, so `bronze/0.png` resolves to `assets/maplestory/items/meso/bronze/0.png`. The records include original WZ origins, delays, dimensions, and PNG checksums. An absent game delay stays `null`. The fetcher caches archive responses in `dev/maplestory/common/sprites/build/wz-cache/`. Pass `--refresh` to retrieve fresh responses. Record the game version and archive URL in the asset’s README. [Populated meso manifest](maplestory/common/sprites/meso.json)
 
 ## Start another pet
 
