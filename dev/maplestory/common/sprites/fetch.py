@@ -23,6 +23,9 @@ def main():
     args = parser.parse_args()
     manifest_path = args.manifest.resolve()
     spec = json.loads(manifest_path.read_text())
+    frame_layout = spec.get("frame_layout", "directories")
+    if frame_layout not in ("directories", "flat"):
+        raise ValueError(f"Unknown frame_layout: {frame_layout!r}")
     out = (manifest_path.parent / spec["image_root"]).resolve()
     cache = manifest_path.parent / "build" / "wz-cache"
     cache.mkdir(parents=True, exist_ok=True)
@@ -53,7 +56,9 @@ def main():
         origin = props.get("origin")
         if not isinstance(origin, dict) or not {"x", "y"} <= origin.keys():
             raise ValueError(f"{path}: explicit origin required")
-        filename = f"{name}-{index}.png" if frame_count > 1 else f"{name}.png"
+        filename = f"{name}/{index}.png"
+        if frame_layout == "flat":
+            filename = f"{name}-{index}.png" if frame_count > 1 else f"{name}.png"
         delay = props.get("delay")
         return name, png, {
             "index": index, "file": filename,
@@ -89,6 +94,8 @@ def main():
         "animations": animations,
         "notes": ["A null delay_ms means the WZ frame does not specify a delay. No game-client fallback timing has been assumed."],
     }
+    if "frame_layout" in spec:
+        manifest["frame_layout"] = frame_layout
     manifest_path.write_text(json.dumps(manifest, indent=2) + "\n")
     for name, animation in animations.items():
         frames = animation["frames"]

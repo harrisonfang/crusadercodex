@@ -138,5 +138,6 @@
   },
   "notes": [
     "A null delay_ms means the WZ frame does not specify a delay. No game-client fallback timing has been assumed."
-  ]
+  ],
+  "frame_layout": "flat"
 }

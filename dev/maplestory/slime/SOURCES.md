@@ -12,7 +12,7 @@ The archive ZIPs encode the WZ path as a flat, hyphenated filename. The source d
 
 | ZIP member | Source PNG in this repository |
 | --- | --- |
-| `Mob-0210100.img-stand-0.png` | [maplestory/mobs/slime/stand-0.png](../../../assets/maplestory/mobs/slime/stand-0.png) |
+| `Mob-0210100.img-stand-0.png` | [maplestory/mobs/slime/stand/0.png](../../../assets/maplestory/mobs/slime/stand/0.png) |
 | `Item-Special-0900.img-09000000-iconRaw-0.png` | [maplestory/items/meso/bronze-0.png](../../../assets/maplestory/items/meso/bronze-0.png) |
 | `Skill-200.img-skill-2001005-hit-0-0.png` | [maplestory/skills/magic-claw/hit-0.png](../../../assets/maplestory/skills/magic-claw/hit-0.png) |
 
